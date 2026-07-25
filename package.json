@@ -1,0 +1,25 @@
+{
+  "name": "langchain-langgraph-node-course",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A Node.js course project with executable LangChain and LangGraph demos exposed by CLI, Express, and Koa.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "node": "nodemon src/server/index.js",
+    "web": "npm run dev --prefix web"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.0.0",
+    "@langchain/langgraph": "^1.2.8",
+    "@langchain/openai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "koa": "^2.15.4",
+    "langchain": "^1.1.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {}
+}
