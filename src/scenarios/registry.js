@@ -9,7 +9,7 @@ import { pngSummaryScenario } from "./langchain/pngSummaryScenario.js";
 import { ticketRouterScenario } from "./langgraph/ticketRouterScenario.js";
 import { ragWorkflowScenario } from "./langgraph/ragWorkflowScenario.js";
 import { parallelBriefAnalysisScenario } from "./langgraph/parallelBriefAnalysisScenario.js";
-
+import { toolAgentLoopScenario } from "./langgraph/toolAgentLoopScenario.js";
 
 export const scenarios = [
   travelPlannerScenario,
@@ -22,6 +22,7 @@ export const scenarios = [
   ticketRouterScenario,
   ragWorkflowScenario,
   parallelBriefAnalysisScenario,
+  toolAgentLoopScenario,
 ];
 
 export function listScenarios() {
