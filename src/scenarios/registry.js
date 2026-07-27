@@ -6,6 +6,8 @@ import { orderAgentScenario } from "./langchain/orderAgentScenario.js";
 import { resumeCoachScenario } from "./langchain/resumeCoachScenario.js";
 import { pngSummaryScenario } from "./langchain/pngSummaryScenario.js";
 
+import { ticketRouterScenario } from "./langgraph/ticketRouterScenario.js";
+
 export const scenarios = [
   travelPlannerScenario,
   meetingMinutesScenario,
@@ -14,6 +16,7 @@ export const scenarios = [
   orderAgentScenario,
   resumeCoachScenario,
   pngSummaryScenario,
+  ticketRouterScenario,
 ];
 
 export function listScenarios() {

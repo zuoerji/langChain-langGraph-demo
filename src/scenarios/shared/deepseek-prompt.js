@@ -81,3 +81,14 @@ export const invokeImageText = async ({
     text: typeof result.content === 'string' ? result.content : JSON.stringify(result.concat),
   }
 }
+
+
+// 处理文字
+// 参数 messages | input | modelOptions
+export const invokeDeepSeekText = async ({messages, input = {}, modelOptions = {}}) => {
+  // 步骤： 1. 创建 prompt 模版 2. 创建大模型 3. pipe 调用
+  const prompt = createDeepSeekPrompt(messages);
+  const model = createDeepSeekChatModel(modelOptions);
+  const text = await prompt.pipe(model).pipe(new StringOutputParser()).invoke(input);
+  return { text }
+}

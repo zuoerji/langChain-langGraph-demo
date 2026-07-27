@@ -24,3 +24,8 @@ export function summarizeMessages(messages = []) {
     toolCalls: message.tool_calls ?? message.toolCalls ?? [],
   }));
 }
+
+
+export const lastMessageText = (messages = []) => {
+  return messageText(messages.at(-1));
+}
