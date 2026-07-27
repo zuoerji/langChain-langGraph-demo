@@ -90,7 +90,8 @@ const summaryText = computed(() => {
   const value = result.value;
   if (!value) return "暂无结果";
   if (value.summary) return value.summary;
-  if (value.answer) return value.answer;
+  // if (value.answer) return value.answer;
+  if (value.message) return value.message;
   if (value.destination) return `${value.destination} 场景执行完成`;
   if (value.total) return `共分析 ${value.total} 条内容`;
   return "场景执行完成";

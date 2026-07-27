@@ -33,3 +33,21 @@ export const runScenarioForHttp = async (id, input) => {
     output,
   }
 }
+// 1. 拿 id 2. 调 当前demo中的 stream 方法
+export const streamScenarioForHttp = async (id, input) => {
+  const scenario = getScenario(id);
+  if (!scenario) {
+    const error = new Error(`没有发现id:${id}`);
+    error.statusCode = 404;
+    throw error;
+  }
+  return scenario.stream(input)
+}
+
+// 设置 sse
+export const opneSse = (res) => {
+  res.setHeader("Content-Type","text/event-stream;charset=utf-8");
+  res.setHeader("Cache-Control","no-Cache,no-transform");
+  res.setHeader("Connection","keep-alive");
+  res.flushHearders?.();
+}

@@ -3,6 +3,8 @@ import { meetingMinutesScenario } from "./langchain/meetingMinutesScenario.js";
 import { contractRiskScenario } from "./langchain/contractRiskScenario.js";
 import { supportRewriteScenario } from "./langchain/supportRewriteScenario.js";
 import { orderAgentScenario } from "./langchain/orderAgentScenario.js";
+import { resumeCoachScenario } from "./langchain/resumeCoachScenario.js";
+import { pngSummaryScenario } from "./langchain/pngSummaryScenario.js";
 
 export const scenarios = [
   travelPlannerScenario,
@@ -10,6 +12,8 @@ export const scenarios = [
   contractRiskScenario,
   supportRewriteScenario,
   orderAgentScenario,
+  resumeCoachScenario,
+  pngSummaryScenario,
 ];
 
 export function listScenarios() {

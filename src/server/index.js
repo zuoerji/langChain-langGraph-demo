@@ -12,11 +12,11 @@ import path from 'path';
 import { listScenarios } from '../scenarios/registry.js';
 import { asyncRoute } from './async-route.js';
 
-import { runScenarioForHttp } from './http-utls.js';
+import { runScenarioForHttp, opneSse, streamScenarioForHttp } from './http-utls.js';
 
 export const createExpresApp = () => {
   const app = express();
-  app.use(express.json());
+  app.use(express.json({ limit: "10mb" }));
   // 路由
   // app.get('/api/scenarios',(req, res) => {
   //   // req : 拿到前端发送的数据
@@ -40,6 +40,30 @@ export const createExpresApp = () => {
     '/api/scenarios/:id/run',
     asyncRoute(async (req, res) => {
       res.json(await runScenarioForHttp(req.params.id, req.body ?? {}))
+    })
+  )
+
+  // 流式
+  app.post(
+    '/api/scenarios/:id/stream',
+    asyncRoute(async (req, res) => {
+      /**
+       * 1. 流式返回数据的请求，需要特殊设置
+       * 2. 一段一段返回，也需要一段一段给前端
+      */
+      // res.write: 返回数据
+      // res.end(): 结束
+      try {
+        // 设置请求头
+        opneSse(res);
+        for await (const chunk of await streamScenarioForHttp(req.params.id, req.body ?? {})) {
+          res.write(chunk);
+        }
+        res.end();
+      } catch (error) {
+        res.write(`\n[ERROR] ${error.message ?? "server error"}`);
+        res.end()
+      }
     })
   )
 
