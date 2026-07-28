@@ -152,6 +152,26 @@ const fieldMaps = {
     { key: "task", label: "长任务目标", type: "textarea", rows: 4, wide: true },
     { key: "approved", label: "已确认大纲", type: "boolean" },
   ],
+  "parallel-brief-analysis-graph": [
+    { key: "brief", label: "业务输入", type: "textarea", rows: 6, wide: true },
+  ],
+  "tool-agent-loop-graph": [
+    { key: "question", label: "用户问题", type: "textarea", rows: 4, wide: true },
+  ],
+  "subgraph-reuse-graph": [
+    { key: "request", label: "用户诉求", type: "textarea", rows: 4, wide: true },
+  ],
+  "resilient-fallback-graph": [
+    { key: "request", label: "处理请求", type: "textarea", rows: 4, wide: true },
+    { key: "forceFailure", label: "模拟失败", type: "boolean" },
+  ],
+  "human-interrupt-approval-graph": [
+    { key: "task", label: "长任务目标", type: "textarea", rows: 4, wide: true },
+    { key: "threadId", label: "Thread ID", type: "text" },
+    { key: "resume", label: "继续执行", type: "boolean" },
+    { key: "approved", label: "人工通过", type: "boolean" },
+    { key: "feedback", label: "人工意见", type: "textarea", rows: 3, wide: true },
+  ],
 };
 
 const fields = computed(() => fieldMaps[props.scenario.id] ?? []);

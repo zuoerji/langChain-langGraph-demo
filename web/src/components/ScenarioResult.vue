@@ -90,8 +90,7 @@ const summaryText = computed(() => {
   const value = result.value;
   if (!value) return "暂无结果";
   if (value.summary) return value.summary;
-  // if (value.answer) return value.answer;
-  if (value.message) return value.message;
+  if (value.answer) return value.answer;
   if (value.destination) return `${value.destination} 场景执行完成`;
   if (value.total) return `共分析 ${value.total} 条内容`;
   return "场景执行完成";
@@ -120,6 +119,16 @@ const simpleFields = computed(() => {
     docGrade: "资料评估",
     escalation: "升级状态",
     revisions: "修订次数",
+    status: "状态",
+    provider: "执行路径",
+    fallbackUsed: "是否降级",
+    attempts: "尝试次数",
+    error: "错误信息",
+    threadId: "Thread ID",
+    interrupted: "是否中断",
+    interrupt: "中断内容",
+    feedback: "人工意见",
+    review: "评审意见",
   };
   return Object.entries(labels)
     .filter(([key]) => value[key] !== undefined && value[key] !== null && value[key] !== "")

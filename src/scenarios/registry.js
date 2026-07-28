@@ -11,7 +11,7 @@ import { ragWorkflowScenario } from "./langgraph/ragWorkflowScenario.js";
 import { parallelBriefAnalysisScenario } from "./langgraph/parallelBriefAnalysisScenario.js";
 import { toolAgentLoopScenario } from "./langgraph/toolAgentLoopScenario.js";
 import { subgraphReuseScenario } from "./langgraph/subgraphReuseScenario.js";
-
+import { resilientFallbackScenario } from "./langgraph/resilientFallbackScenario.js";
 
 export const scenarios = [
   travelPlannerScenario,
@@ -26,6 +26,7 @@ export const scenarios = [
   parallelBriefAnalysisScenario,
   toolAgentLoopScenario,
   subgraphReuseScenario,
+  resilientFallbackScenario,
 ];
 
 export function listScenarios() {

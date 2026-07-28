@@ -105,8 +105,9 @@ function selectScenario(scenario) {
 }
 
 function resetForm() {
-  formModel.value = JSON.parse(JSON.stringify(selected.value?.formDefault ?? {}));
+  formModel.value = JSON.parse(JSON.stringify(selected.value?.formDefault ?? selected.value?.formSchema ?? {}));
 }
+
 
 async function runCurrentScenario() {
   if (!selected.value) return;
