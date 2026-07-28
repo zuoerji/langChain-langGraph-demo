@@ -12,6 +12,7 @@ import { parallelBriefAnalysisScenario } from "./langgraph/parallelBriefAnalysis
 import { toolAgentLoopScenario } from "./langgraph/toolAgentLoopScenario.js";
 import { subgraphReuseScenario } from "./langgraph/subgraphReuseScenario.js";
 import { resilientFallbackScenario } from "./langgraph/resilientFallbackScenario.js";
+import { humanInterruptApprovalScenario } from "./langgraph/humanInterruptApprovalScenario.js";
 
 export const scenarios = [
   travelPlannerScenario,
@@ -27,6 +28,7 @@ export const scenarios = [
   toolAgentLoopScenario,
   subgraphReuseScenario,
   resilientFallbackScenario,
+  humanInterruptApprovalScenario,
 ];
 
 export function listScenarios() {

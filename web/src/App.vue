@@ -30,8 +30,8 @@
             <p class="scenario-subtitle">{{ selected.subtitle }}</p>
             <ScenarioForm :scenario="selected" :model="formModel" />
             <a-space class="action-row">
-              <a-button type="primary" size="large" :loading="running" @click="runCurrentScenario">
-                运行场景
+              <a-button type="primary" size="large" :loading="running" @click="runCurrentScenario()">
+                {{ runButtonText }}
               </a-button>
               <a-button size="large" @click="resetForm">恢复示例</a-button>
             </a-space>
@@ -39,6 +39,31 @@
         </section>
 
         <section class="result-panel">
+          <a-card v-if="showApprovalPanel" class="approval-card" title="人工审核" size="small">
+            <a-alert
+              message="等待审核"
+              :description="approvalQuestion"
+              type="warning"
+              show-icon
+            />
+            <a-descriptions :column="1" size="small" bordered>
+              <a-descriptions-item label="Thread ID">
+                {{ currentResult.threadId }}
+              </a-descriptions-item>
+              <a-descriptions-item label="待审核大纲">
+                <div class="approval-outline">{{ approvalOutline }}</div>
+              </a-descriptions-item>
+            </a-descriptions>
+            <a-textarea
+              v-model:value="approvalFeedback"
+              :rows="3"
+              placeholder="填写审核意见，可选"
+            />
+            <a-space class="approval-actions" wrap>
+              <a-button type="primary" :loading="running" @click="submitApproval(true)">通过</a-button>
+              <a-button danger :loading="running" @click="submitApproval(false)">不通过</a-button>
+            </a-space>
+          </a-card>
           <ScenarioResult :output="latestOutput" />
         </section>
       </section>
@@ -60,6 +85,9 @@ const latestOutput = ref(null);
 const running = ref(false);
 const keyword = ref("");
 const activeGroup = ref("langchain");
+const approvalFeedback = ref("");
+
+const humanInterruptScenarioId = "human-interrupt-approval-graph";
 
 const theme = {
   token: {
@@ -83,6 +111,14 @@ const filteredScenarios = computed(() => {
   });
 });
 
+const currentResult = computed(() => latestOutput.value?.output?.result ?? latestOutput.value?.result ?? {});
+const isHumanInterruptScenario = computed(() => selected.value?.id === humanInterruptScenarioId);
+const showApprovalPanel = computed(() => isHumanInterruptScenario.value && Boolean(currentResult.value?.interrupted));
+const approvalInterrupt = computed(() => currentResult.value?.interrupt ?? {});
+const approvalQuestion = computed(() => approvalInterrupt.value?.question ?? "流程已暂停，等待人工审核。");
+const approvalOutline = computed(() => approvalInterrupt.value?.outline ?? currentResult.value?.answer ?? "");
+const runButtonText = computed(() => (isHumanInterruptScenario.value ? "提交审核" : "运行场景"));
+
 onMounted(async () => {
   await loadScenarios();
 });
@@ -102,17 +138,22 @@ function selectScenario(scenario) {
   selected.value = scenario;
   resetForm();
   latestOutput.value = null;
+  approvalFeedback.value = "";
 }
 
 function resetForm() {
   formModel.value = JSON.parse(JSON.stringify(selected.value?.formDefault ?? selected.value?.formSchema ?? {}));
+  approvalFeedback.value = "";
 }
 
-
-async function runCurrentScenario() {
+async function runCurrentScenario(extraPayload = {}) {
   if (!selected.value) return;
   running.value = true;
   try {
+    const payload = {
+      ...formModel.value,
+      ...extraPayload,
+    };
     if (selected.value.supportsStreaming) {
       latestOutput.value = {
         id: selected.value.id,
@@ -125,12 +166,12 @@ async function runCurrentScenario() {
           result: { answer: "" },
         },
       };
-      await streamScenario(selected.value.id, formModel.value, (_chunk, fullText) => {
+      await streamScenario(selected.value.id, payload, (_chunk, fullText) => {
         latestOutput.value.output.result.answer = fullText;
       });
     } else {
-      console.log(formModel,'==formModel==')
-      latestOutput.value = await runScenario(selected.value.id, formModel.value);
+      console.log(payload,'==formModel==')
+      latestOutput.value = await runScenario(selected.value.id, payload);
     }
     message.success(`${selected.value.title} 已完成`);
   } catch (error) {
@@ -145,5 +186,14 @@ async function runCurrentScenario() {
   } finally {
     running.value = false;
   }
+}
+
+async function submitApproval(approved) {
+  const feedback = approvalFeedback.value.trim() || (approved ? "审核通过，继续生成完整方案。" : "审核未通过，停止在当前大纲。");
+  await runCurrentScenario({
+    resume: true,
+    approved,
+    feedback,
+  });
 }
 </script>

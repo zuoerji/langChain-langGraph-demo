@@ -168,9 +168,6 @@ const fieldMaps = {
   "human-interrupt-approval-graph": [
     { key: "task", label: "长任务目标", type: "textarea", rows: 4, wide: true },
     { key: "threadId", label: "Thread ID", type: "text" },
-    { key: "resume", label: "继续执行", type: "boolean" },
-    { key: "approved", label: "人工通过", type: "boolean" },
-    { key: "feedback", label: "人工意见", type: "textarea", rows: 3, wide: true },
   ],
 };
 

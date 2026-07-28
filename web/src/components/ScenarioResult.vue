@@ -41,7 +41,6 @@
       <a-card v-if="rewriteRows.length" title="改写结果" size="small">
         <a-table :columns="rewriteColumns" :data-source="rewriteRows" :pagination="false" size="small" row-key="original" />
       </a-card>
-
       <a-card v-if="simpleFields.length" title="结构化结果" size="small">
         <a-descriptions :column="1" size="small" bordered>
           <a-descriptions-item v-for="item in simpleFields" :key="item.key" :label="item.label">
@@ -106,6 +105,17 @@ const rewriteRows = computed(() =>
   (result.value?.items ?? []).filter((item) => item.original && (item.professional || item.empathetic || item.concise))
 );
 const answerText = computed(() => result.value?.answer ?? "");
+
+function formatFieldValue(value) {
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  try {
+    return JSON.stringify(value, null, 2);
+  } catch {
+    return String(value);
+  }
+}
+
 const simpleFields = computed(() => {
   const value = result.value ?? {};
   const labels = {
@@ -132,7 +142,7 @@ const simpleFields = computed(() => {
   };
   return Object.entries(labels)
     .filter(([key]) => value[key] !== undefined && value[key] !== null && value[key] !== "")
-    .map(([key, label]) => ({ key, label, value: String(value[key]) }));
+    .map(([key, label]) => ({ key, label, value: formatFieldValue(value[key]) }));
 });
 
 const budgetColumns = [
